@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProGrow Lawn Care Solutions | Ashland City, TN</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:  #1a3d1f;
+    --green-mid:   #2d6a35;
+    --green-light: #4a9e55;
+    --green-pale:  #e8f5e9;
+    --gold:        #c8922a;
+    --gold-light:  #f0b84a;
+    --text-dark:   #1c1c1c;
+    --text-mid:    #4a4a4a;
+    --text-light:  #ffffff;
+    --border:      #d4e8d0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', serif;
+    color: var(--text-dark);
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--green-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-hero {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: .875rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, rgba(26,61,31,.88) 0%, rgba(45,106,53,.72) 60%, rgba(26,61,31,.9) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect fill='%232d6a35' width='800' height='600'/%3E%3Ccircle cx='200' cy='500' r='220' fill='%231a3d1f' opacity='.6'/%3E%3Ccircle cx='650' cy='450' r='180' fill='%234a9e55' opacity='.4'/%3E%3Ccircle cx='400' cy='580' r='160' fill='%231a3d1f' opacity='.5'/%3E%3Cellipse cx='100' cy='600' rx='300' ry='120' fill='%234a9e55' opacity='.3'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-content { max-width: 800px; padding: 2rem; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: .75rem;
+    text-shadow: 0 2px 16px rgba(0,0,0,.4);
+  }
+
+  .hero h1 span { color: var(--gold-light); }
+
+  .hero-sub {
+    font-family: Arial, sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,.85);
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--gold);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: .04em;
+    padding: 1rem 2.4rem;
+    border-radius: .375rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(200,146,42,.45);
+    transition: background .2s, transform .15s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-family: Arial, sans-serif;
+    font-size: .8rem;
+    color: rgba(255,255,255,.7);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-top: .3rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: rgba(255,255,255,.5);
+    font-size: 1.5rem;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: .75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--green-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-lead {
+    font-family: Arial, sans-serif;
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    max-width: 620px;
+    margin-bottom: 3rem;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 3px solid var(--gold);
+    width: 56px;
+    margin: 1rem 0 1.5rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--green-pale); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: #fff;
+    border-radius: .5rem;
+    padding: 2rem 1.75rem;
+    border-top: 4px solid var(--green-light);
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+
+  .service-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-size: 1.15rem;
+    color: var(--green-dark);
+    margin-bottom: .5rem;
+  }
+
+  .service-card p {
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  /* ── NURSERY HIGHLIGHT ── */
+  #nursery {
+    background: var(--green-dark);
+    color: #fff;
+  }
+
+  .nursery-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  #nursery .section-label { color: var(--gold-light); }
+  #nursery .section-title { color: #fff; }
+  #nursery .section-lead  { color: rgba(255,255,255,.75); }
+
+  .plant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.5rem;
+  }
+
+  .plant-tag {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.9);
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+    padding: .35rem .9rem;
+    border-radius: 2rem;
+  }
+
+  .nursery-visual {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .75rem;
+    padding: 2.5rem;
+    text-align: center;
+  }
+
+  .nursery-visual .big-icon { font-size: 5rem; margin-bottom: 1rem; display: block; }
+
+  .nursery-visual p {
+    font-family: Arial, sans-serif;
+    font-size: .95rem;
+    color: rgba(255,255,255,.7);
+    font-style: italic;
+  }
+
+  /* ── ABOUT ── */
+  #about .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .trust-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .badge {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .badge .badge-icon { font-size: 1.8rem; display: block; margin-bottom: .4rem; }
+  .badge strong {
+    display: block;
+    font-size: .9rem;
+    color: var(--green-dark);
+    margin-bottom: .2rem;
+  }
+  .badge span {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--text-mid);
+  }
+
+  .about-quote {
+    background: var(--green-dark);
+    color: #fff;
+    border-radius: .5rem;
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .about-quote::before {
+    content: '\201C';
+    position: absolute;
+    top: -.5rem;
+    left: 1.5rem;
+    font-size: 6rem;
+    color: var(--gold);
+    line-height: 1;
+    font-family: Georgia, serif;
+    opacity: .6;
+  }
+
+  .about-quote p {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(255,255,255,.9);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-quote cite {
+    font-family: Arial, sans-serif;
+    font-size: .85rem;
+    color: var(--gold-light);
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  .timeline {
+    margin-top: 2rem;
+    border-left: 3px solid var(--green-light);
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item { margin-bottom: 1.5rem; }
+  .timeline-item .year {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    font-weight: bold;
+    letter-spacing: .08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .timeline-item p {
+    font-family: Arial, sans-serif;
+    font-size: .9rem;
+    color: var(--text-mid);
+    margin-top: .2rem;
+  }
+
+  /* ── SERVICE AREA ── */
+  #area { background: var(--green-pale); }
+
+  .area-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .area-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  }
+
+  .area-card .area-icon { font-size: 1.6rem; display: block; margin-bottom: .5rem; }
+  .area-card strong {
+    display: block;
+    font-size: .95rem;
+    color: var(--green-dark);
+  }
+  .area-card span {
+    font-family: Arial, sans-serif;
+    font-size: .78rem;
+    color: var(--text-mid);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--green-dark); color: #fff; }
+
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-title { color: #fff; }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .5rem;
+    padding: 1.5rem;
+  }
+
+  .contact-card-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .contact-card h4 {
+    font-family: Arial, sans-serif;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: .3rem;
+  }
+
+  .contact-card p {
+    font-size: 1.05rem;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .contact-card a {
+    color: #fff;
+    text-decoration: none;
+  }
+  .contact-card a:hover { color: var(--gold-light); }
+
+  .contact-form {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: .75rem;
+    padding: 2.5rem 2rem;
+  }
+
+  .contact-form h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.65);
+    margin-bottom: .4rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: .375rem;
+    padding: .75rem 1rem;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,.35); }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--gold-light);
+    background: rgba(255,255,255,.13);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-group select option { background: var(--green-dark); color: #fff; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--gold);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: .04em;
+    padding: .9rem;
+    border: none;
+    border-radius: .375rem;
+    cursor: pointer;
+    transition: background .2s;
+    margin-top: .5rem;
+  }
+  .btn-submit:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1f10;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-family: Arial, sans-serif;
+    font-size: .82rem;
+  }
+
+  footer strong { color: rgba(255,255,255,.8); }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .footer-links a { color: rgba(255,255,255,.5); text-decoration: none; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nursery-inner,
+    #about .about-inner,
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .trust-badges { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo" aria-label="ProGrow Lawn Care Solutions">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="210" height="50" role="img" aria-label="ProGrow Lawn Care Solutions logo">
+      <!-- Badge circle -->
+      <circle cx="36" cy="36" r="33" fill="#1a3d1f"/>
+      <circle cx="36" cy="36" r="33" fill="none" stroke="#c8922a" stroke-width="2.5"/>
+      <circle cx="36" cy="36" r="28" fill="none" stroke="#c8922a" stroke-width="0.5" opacity="0.4"/>
+      <!-- Soil -->
+      <ellipse cx="36" cy="55" rx="17" ry="4" fill="#2d6a35" opacity="0.85"/>
+      <!-- Stem -->
+      <path d="M36 55 Q35.5 44 36 22" stroke="#5ab060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Left leaf -->
+      <path d="M36 47 C28 43 20 37 17 26 C26 30 33 38 36 47Z" fill="#3d8c45"/>
+      <!-- Right leaf -->
+      <path d="M36 39 C44 34 52 28 56 17 C47 21 39 30 36 39Z" fill="#5ab060"/>
+      <!-- Top leaf -->
+      <path d="M36 24 C33 17 34 10 36 6 C38 10 39 17 36 24Z" fill="#4a9e55"/>
+      <!-- Apex gold dot -->
+      <circle cx="36" cy="6" r="2.5" fill="#c8922a"/>
+      <!-- Wordmark -->
+      <text x="82" y="33" font-family="Georgia,'Times New Roman',serif" font-size="27" font-weight="bold" fill="#ffffff" letter-spacing="0.5">ProGrow</text>
+      <!-- Gold rule -->
+      <line x1="82" y1="41" x2="295" y2="41" stroke="#c8922a" stroke-width="1" opacity="0.55"/>
+      <!-- Tagline -->
+      <text x="83" y="54" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="rgba(255,255,255,0.72)" letter-spacing="3">LAWN CARE SOLUTIONS</text>
+      <!-- Location -->
+      <text x="83" y="67" font-family="Arial,Helvetica,sans-serif" font-size="8" fill="rgba(255,255,255,0.42)" letter-spacing="1.8">ASHLAND CITY, TN  ·  EST. 2006</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#nursery">Nursery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#area">Service Area</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="logo-hero">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="ProGrow Lawn Care Solutions logo">
+        <circle cx="36" cy="36" r="33" fill="#1a3d1f"/>
+        <circle cx="36" cy="36" r="33" fill="none" stroke="#c8922a" stroke-width="2.5"/>
+        <circle cx="36" cy="36" r="28" fill="none" stroke="rgba(200,146,42,0.35)" stroke-width="0.8"/>
+        <ellipse cx="36" cy="55" rx="17" ry="4" fill="#2d6a35" opacity="0.85"/>
+        <path d="M36 55 Q35.5 44 36 22" stroke="#5ab060" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M36 47 C28 43 20 37 17 26 C26 30 33 38 36 47Z" fill="#3d8c45"/>
+        <path d="M36 39 C44 34 52 28 56 17 C47 21 39 30 36 39Z" fill="#5ab060"/>
+        <path d="M36 24 C33 17 34 10 36 6 C38 10 39 17 36 24Z" fill="#4a9e55"/>
+        <circle cx="36" cy="6" r="2.5" fill="#c8922a"/>
+        <text x="82" y="33" font-family="Georgia,'Times New Roman',serif" font-size="27" font-weight="bold" fill="#ffffff" letter-spacing="0.5">ProGrow</text>
+        <line x1="82" y1="41" x2="295" y2="41" stroke="#c8922a" stroke-width="1" opacity="0.55"/>
+        <text x="83" y="54" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="rgba(255,255,255,0.72)" letter-spacing="3">LAWN CARE SOLUTIONS</text>
+        <text x="83" y="67" font-family="Arial,Helvetica,sans-serif" font-size="8" fill="rgba(255,255,255,0.42)" letter-spacing="1.8">ASHLAND CITY, TN  ·  EST. 2006</text>
+      </svg>
+    </div>
+    <span class="hero-badge">&#127807; Ashland City's Trusted Lawn & Landscape Pros</span>
+    <h1>Grow Something<br><span>Beautiful.</span></h1>
+    <p class="hero-sub">Full-service lawn care, professional landscaping, and a locally stocked plant nursery — serving Middle Tennessee for over 20 years.</p>
+    <a href="tel:6157466055" class="hero-cta">
+      &#128222;&nbsp; Call (615) 746-6055
+    </a>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">20+</span>
+        <span class="lbl">Years in Business</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">A+</span>
+        <span class="lbl">BBB Rating</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">5–10</span>
+        <span class="lbl">Local Crew Members</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">&#10003;</span>
+        <span class="lbl">Chamber Member</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">&#8595;</div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Complete Lawn &amp; <span>Landscape Services</span></h2>
+    <hr class="divider">
+    <p class="section-lead">From weekly mowing to full landscape installs, we handle every phase of your outdoor space — residential and commercial.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">&#9986;</span>
+        <h3>Lawn Maintenance</h3>
+        <p>Routine mowing, edging, trimming, and seasonal cleanups that keep your property looking sharp all year long.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#127794;</span>
+        <h3>Landscape Design &amp; Install</h3>
+        <p>From concept to completion — beds, borders, trees, and shrubs designed to complement your home or business.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#127807;</span>
+        <h3>Plant Nursery</h3>
+        <p>Locally stocked trees, shrubs, annuals, and perennials available for purchase — with expert advice on what grows best here.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#129703;</span>
+        <h3>Mulch &amp; Supply</h3>
+        <p>Premium mulch and landscaping supplies delivered or available for pickup. Professional installation available.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#127795;</span>
+        <h3>Seasonal Cleanups</h3>
+        <p>Spring and fall cleanups, leaf removal, and bed prep to get your yard ready for every season.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#127968;</span>
+        <h3>Commercial Properties</h3>
+        <p>Reliable, scheduled maintenance for businesses, HOAs, and commercial sites across Cheatham County.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NURSERY -->
+<section id="nursery">
+  <div class="container">
+    <div class="nursery-inner">
+      <div>
+        <p class="section-label">On-Site Nursery</p>
+        <h2 class="section-title">Top-Quality Plants,<br>Right <span style="color:var(--gold-light)">Here Locally</span></h2>
+        <hr class="divider">
+        <p class="section-lead" style="color:rgba(255,255,255,.75)">
+          No big-box store selections. We stock what grows in Middle Tennessee — sourced for our climate, chosen for longevity. Come walk the lot or let us help you plan a full install.
+        </p>
+        <div class="plant-tags">
+          <span class="plant-tag">&#127807; Shade Trees</span>
+          <span class="plant-tag">&#127826; Ornamental Trees</span>
+          <span class="plant-tag">&#129716; Flowering Shrubs</span>
+          <span class="plant-tag">&#127804; Annuals</span>
+          <span class="plant-tag">&#127803; Perennials</span>
+          <span class="plant-tag">&#129721; Evergreens</span>
+          <span class="plant-tag">&#129703; Bulk Mulch</span>
+          <span class="plant-tag">&#127757; Landscaping Supplies</span>
+        </div>
+      </div>
+      <div class="nursery-visual">
+        <span class="big-icon">&#127795;</span>
+        <p style="font-size:1.1rem; color:rgba(255,255,255,.9); margin-bottom:.75rem; font-style:normal; font-weight:bold;">Visit Us On-Site</p>
+        <p>1799 Highway 49 E<br>Ashland City, TN 37015</p>
+        <br>
+        <p>Walk the lot, browse the selection, and talk to someone who knows what grows here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">20 Years Rooted in <span>Middle Tennessee</span></h2>
+        <hr class="divider">
+        <p style="font-family:Arial,sans-serif; font-size:.95rem; color:var(--text-mid); margin-bottom:1.5rem;">
+          ProGrow Lawn Care Solutions was founded in 2006 by Kevin Stokes right here in Ashland City. What started as a local lawn care operation has grown into one of Cheatham County's most trusted full-service landscape and nursery companies.
+        </p>
+        <p style="font-family:Arial,sans-serif; font-size:.95rem; color:var(--text-mid);">
+          We're a team of 5–10 local professionals who take pride in every yard we touch. We're not a national franchise — we're your neighbors, and this community is our reputation.
+        </p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="year">2006</span>
+            <p>Kevin Stokes founds ProGrow Lawn Care Solutions in Ashland City, TN.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="year">2010s</span>
+            <p>Expands from mowing into full landscape design, installs, and on-site plant nursery.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="year">Today</span>
+            <p>A+ BBB rating, Cheatham County Chamber member, serving residential and commercial clients across Middle Tennessee.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="about-quote">
+          <p>We've spent 20 years learning what grows in this soil, what this climate demands, and what our neighbors deserve. We bring that knowledge to every job — big or small.</p>
+          <cite>— Kevin Stokes, Owner &amp; Founder</cite>
+        </div>
+        <div class="trust-badges">
+          <div class="badge">
+            <span class="badge-icon">&#11088;</span>
+            <strong>BBB A+ Rated</strong>
+            <span>Zero complaints on record</span>
+          </div>
+          <div class="badge">
+            <span class="badge-icon">&#127968;</span>
+            <strong>Chamber Member</strong>
+            <span>Cheatham County Chamber</span>
+          </div>
+          <div class="badge">
+            <span class="badge-icon">&#128101;</span>
+            <strong>Local Team</strong>
+            <span>5–10 crew members</span>
+          </div>
+          <div class="badge">
+            <span class="badge-icon">&#128204;</span>
+            <strong>Since 2006</strong>
+            <span>20 years serving TN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section id="area">
+  <div class="container">
+    <p class="section-label">Where We Work</p>
+    <h2 class="section-title">Proudly Serving <span>Middle Tennessee</span></h2>
+    <hr class="divider">
+    <p class="section-lead">Based in Ashland City, we serve communities throughout Cheatham County and surrounding areas. Not sure if we cover your zip? Give us a call.</p>
+    <div class="area-grid">
+      <div class="area-card">
+        <span class="area-icon">&#127968;</span>
+        <strong>Ashland City</strong>
+        <span>Our Home Base</span>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">&#127968;</span>
+        <strong>Chapmansboro</strong>
+        <span>Cheatham County</span>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">&#127968;</span>
+        <strong>Pleasant View</strong>
+        <span>Cheatham County</span>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">&#127968;</span>
+        <strong>Springfield</strong>
+        <span>Robertson County</span>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">&#127968;</span>
+        <strong>Clarksville</strong>
+        <span>Montgomery County</span>
+      </div>
+      <div class="area-card">
+        <span class="area-icon">&#10067;</span>
+        <strong>Your Area?</strong>
+        <span>Call to confirm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Ready to <span style="color:var(--gold-light)">Get Started?</span></h2>
+    <hr class="divider">
+    <div class="contact-inner">
+      <div>
+        <p style="font-family:Arial,sans-serif; font-size:1rem; color:rgba(255,255,255,.75); margin-bottom:2rem;">
+          Call us for a free estimate, stop by the nursery lot, or send us a message. We'll get back to you fast.
+        </p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <span class="contact-card-icon">&#128222;</span>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:6157466055">(615) 746-6055</a></p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon">&#128205;</span>
+            <div>
+              <h4>Address</h4>
+              <p>1799 Highway 49 E<br>Ashland City, TN 37015</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-icon">&#128197;</span>
+            <div>
+              <h4>In Business Since</h4>
+              <p>April 2006 — 20 years strong</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Request a Free Estimate</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(615) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="" disabled selected>Select a service…</option>
+            <option>Lawn Maintenance</option>
+            <option>Landscape Design &amp; Install</option>
+            <option>Plant Nursery / Purchase</option>
+            <option>Mulch &amp; Supply Delivery</option>
+            <option>Seasonal Cleanup</option>
+            <option>Commercial Property</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us a little about your project or property…"></textarea>
+        </div>
+        <button class="btn-submit" type="button">Send Request &#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#nursery">Nursery</a>
+    <a href="#about">About</a>
+    <a href="#area">Service Area</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p><strong>ProGrow Lawn Care Solutions</strong> &nbsp;|&nbsp; 1799 Highway 49 E, Ashland City, TN 37015 &nbsp;|&nbsp; <a href="tel:6157466055" style="color:rgba(255,255,255,.5)">(615) 746-6055</a></p>
+  <p style="margin-top:.5rem">&copy; 2026 ProGrow Lawn Care Solutions &mdash; Kevin Stokes, Owner. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
